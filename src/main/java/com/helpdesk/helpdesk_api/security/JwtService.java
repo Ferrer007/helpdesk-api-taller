@@ -33,6 +33,10 @@ public class JwtService {
         return buildToken(claims, userDetails.getUsername(), accessExpirationMs);
     }
 
+    public String generateRefreshTokenValue() {
+        return java.util.UUID.randomUUID().toString();
+    }
+
     private String buildToken(Map<String, Object> claims, String subject, long expirationMs) {
         Date now = new Date();
         Date expiry = new Date(now.getTime() + expirationMs);
