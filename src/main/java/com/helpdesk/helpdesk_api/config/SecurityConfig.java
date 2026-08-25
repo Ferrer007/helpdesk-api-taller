@@ -41,7 +41,8 @@ public class SecurityConfig {
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/auth/**", "/api/ping", "/h2-console/**").permitAll()
-                        .requestMatchers("/api/tickets/vencidos", "/api/admin/**").hasAnyRole("SOPORTE", "ADMIN")
+                        .requestMatchers("/api/admin/**").hasRole("ADMIN")
+                        .requestMatchers("/api/tickets/vencidos").hasAnyRole("SOPORTE", "ADMIN")
                         .requestMatchers(HttpMethod.GET, "/api/tickets").hasAnyRole("SOPORTE", "ADMIN")
                         .requestMatchers(HttpMethod.PATCH, "/api/tickets/*/estado").hasAnyRole("SOPORTE", "ADMIN")
                         .anyRequest().authenticated())
