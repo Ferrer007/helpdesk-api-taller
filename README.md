@@ -61,4 +61,4 @@ Esta estrategia se eligió porque permite:
 - Las contraseñas se almacenan cifradas con BCrypt
 
 ## Autor
-Juan David Ferrer Castillo 
+Juan David Ferrer Castillo

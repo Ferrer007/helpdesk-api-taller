@@ -1,0 +1,27 @@
+services:
+  api:
+    image: ferrerg007/helpdesk-api
+    ports:
+      - "3000:8080"
+    env_file:
+      - .env
+
+    # environment:
+    #   - DATABASE_URL=jdbc:h2:mem:helpdeskdb
+    #   - DATABASE_USER=sa
+    #   - DATABASE_PASSWORD=
+    #   - JWT_SECRET=cinwidhuw628bwuey82yhidiu3y007
+
+  mysql: 
+    image: mysql:8
+    environment:
+      - MYSQL_USER=test-136
+      - MYSQL_PASSWORD=test-136
+      - MYSQL_DATABASE=test-136
+    expose:
+      - 3306
+    volumes:
+      - mysql_test_data:/var/lib/mysql
+
+volumes:
+  mysql_test_data: 
